@@ -13,18 +13,23 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const desfazer = [];
 
-    // Títulos, palavra por palavra
+    // Títulos, palavra por palavra (mantém o trecho em <em>)
     const separar = (el) => {
-      const original = el.textContent;
-      el.replaceChildren(...original.trim().split(/\s+/).flatMap((palavra, i) => {
-        const fora = document.createElement('span');
-        const dentro = document.createElement('span');
-        fora.className = 'p';
-        dentro.textContent = palavra;
-        fora.append(dentro);
-        return i ? [' ', fora] : [fora];
-      }));
-      desfazer.push(() => { el.textContent = original; });
+      const original = el.innerHTML;
+      const cortar = (no) => {
+        if (no.nodeType !== Node.TEXT_NODE) { [...no.childNodes].forEach(cortar); return; }
+        no.replaceWith(...no.textContent.split(/(\s+)/).filter(Boolean).map((parte) => {
+          if (!parte.trim()) return ' ';
+          const fora = document.createElement('span');
+          const dentro = document.createElement('span');
+          fora.className = 'p';
+          dentro.textContent = parte;
+          fora.append(dentro);
+          return fora;
+        }));
+      };
+      [...el.childNodes].forEach(cortar);
+      desfazer.push(() => { el.innerHTML = original; });
       return el.querySelectorAll('.p > span');
     };
 
@@ -32,9 +37,9 @@ if (window.gsap && window.ScrollTrigger) {
     const abertura = gsap.timeline({ defaults: { ease: 'power4.out' } });
     abertura
       .from(separar(document.querySelector('h1')), { yPercent: 110, duration: 0.9, stagger: 0.06 })
-      .fromTo('[data-cortina]', { clipPath: 'inset(0% 0% 100% 0%)' },
+      .fromTo('[data-cortina]', { clipPath: 'inset(0% 0% 0% 100%)' },
         { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.1)
-      .from('[data-cortina] img', { scale: 1.25, duration: 1.7, ease: 'power3.out' }, 0.1);
+      .from('[data-cortina] img', { scale: 1.15, duration: 2, ease: 'power3.out' }, 0.1);
 
     gsap.utils.toArray('h2[data-palavras]').forEach((h) => {
       gsap.from(separar(h), {
@@ -64,10 +69,12 @@ if (window.gsap && window.ScrollTrigger) {
       });
     });
 
-    // Profundidade na foto do azulejo
-    gsap.fromTo('[data-profundidade] img', { yPercent: -8 }, {
-      yPercent: 8, ease: 'none',
-      scrollTrigger: { trigger: '[data-profundidade]', start: 'top bottom', end: 'bottom top', scrub: true },
+    // Profundidade nas fotos grandes
+    gsap.utils.toArray('[data-profundidade]').forEach((quadro) => {
+      gsap.fromTo(quadro.querySelector('img'), { yPercent: -8 }, {
+        yPercent: 8, ease: 'none',
+        scrollTrigger: { trigger: quadro, start: 'top bottom', end: 'bottom top', scrub: true },
+      });
     });
 
     // Faixa: anda sozinha e acelera com a rolagem

@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Raleway:wght@300;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Raleway:wght@300;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 
@@ -46,33 +46,82 @@
     <span class="marca__nome">BRUNO ARAUJO<small>ADVOCACIA</small></span>
   </a>
   <nav class="menu" aria-label="Principal">
-    <a href="#areas">Áreas</a>
-    <a href="#imovel">Imóvel</a>
-    <a href="#prazos">Prazos</a>
+    <a href="#areas">Áreas de atuação</a>
+    <a href="#imovel">Regularizar imóvel</a>
     <a href="#contato">Contato</a>
   </nav>
-  <a class="botao botao--menor" data-zap="Olá! Vim pela página do escritório e gostaria de falar com o Dr. Bruno." href="https://wa.me/5511972900521">
-    <svg aria-hidden="true"><use href="#zap"/></svg>WhatsApp
-  </a>
+  <a class="botao botao--menor" data-zap="Olá! Vim pela página do escritório e gostaria de falar com o Dr. Bruno." href="https://wa.me/5511972900521">Marcar horário</a>
 </header>
 
 <main id="conteudo">
 
   <section class="abre" id="inicio">
+    <div class="abre__foto" data-cortina>
+      <img src="assets/justica-biblioteca.jpg" width="1500" height="2250" fetchpriority="high" alt="Estátua de bronze da Justiça sobre uma mesa, com estante de livros ao fundo">
+    </div>
     <div class="abre__texto">
-      <h1 data-palavras>Imóvel, família, trabalho e empresa. Advocacia em Atibaia.</h1>
-      <p class="abre__apoio">O escritório Bruno Araujo atende quem mora ou trabalha em Atibaia e em toda a região. Conte o que está acontecendo pelo WhatsApp e combine um horário.</p>
+      <h1 data-palavras>Advocacia em Atibaia para o que é <em>seu por direito.</em></h1>
+      <p>Imóvel, família, trabalho e empresa. Conte o que está acontecendo e converse com o Dr. Bruno Araujo em horário marcado.</p>
       <div class="abre__acoes">
-        <a class="botao" data-zap="Olá! Vim pela página do escritório e gostaria de falar com o Dr. Bruno sobre o meu caso." href="https://wa.me/5511972900521">
-          <svg aria-hidden="true"><use href="#zap"/></svg>Contar meu caso
-        </a>
-        <a class="fio" href="#areas">Ver áreas de atuação</a>
+        <a class="botao" data-zap="Olá! Vim pela página do escritório e gostaria de falar com o Dr. Bruno sobre o meu caso." href="https://wa.me/5511972900521"><svg aria-hidden="true"><use href="#zap"/></svg>Contar meu caso</a>
+        <a class="fio" href="#areas">Áreas de atuação</a>
       </div>
     </div>
-    <figure class="abre__foto" data-cortina>
-      <img src="assets/janela-centro-atibaia.jpg" width="1300" height="1733" fetchpriority="high" alt="Janela com floreira em um casarão ocre do centro histórico de Atibaia">
-      <figcaption>Centro histórico de Atibaia</figcaption>
-    </figure>
+  </section>
+
+  <section class="prazos" aria-label="Prazos e limites que a lei define">
+    <dl>
+      <div><dt><b data-conta="2">2</b> meses</dt><dd>para abrir o inventário<cite>Código de Processo Civil, art. 611</cite></dd></div>
+      <div><dt><b data-conta="2">2</b> anos</dt><dd>para a ação trabalhista, após o fim do contrato<cite>Constituição, art. 7º, XXIX</cite></dd></div>
+      <div><dt><b data-conta="5">5</b> anos</dt><dd>para cobrar uma dívida registrada em contrato<cite>Código Civil, art. 206, § 5º, I</cite></dd></div>
+      <div><dt><b data-conta="250">250</b> m²</dt><dd>é o limite da usucapião urbana para moradia<cite>Constituição, art. 183</cite></dd></div>
+    </dl>
+    <p>Informação geral. Há exceções, e só a análise do caso diz qual prazo vale para você.</p>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="areas__cabeca">
+      <h2 data-palavras>Cada assunto pede um cuidado diferente.</h2>
+      <p>Escolha o que mais se aproxima do seu caso. A conversa abre no WhatsApp já com o tema, e você só completa.</p>
+    </div>
+    <div class="cartas">
+      <article class="carta">
+        <img src="assets/casa-anoitecer.jpg" alt="Casa iluminada ao anoitecer" loading="lazy">
+        <h3>Imobiliário</h3>
+        <p>Regularização, escritura, usucapião, compra, venda e aluguel.</p>
+        <a data-zap="Olá! Vim pela página e preciso de orientação sobre um imóvel." href="https://wa.me/5511972900521">Falar sobre imóvel</a>
+      </article>
+      <article class="carta">
+        <img src="assets/maos-familia.jpg" alt="Mão de criança segurando a mão de um adulto" loading="lazy">
+        <h3>Família</h3>
+        <p>Divórcio, união estável, guarda, pensão, inventário e partilha.</p>
+        <a data-zap="Olá! Vim pela página e preciso de orientação em direito de família." href="https://wa.me/5511972900521">Falar sobre família</a>
+      </article>
+      <article class="carta">
+        <img src="assets/maos-trabalho.jpg" alt="Mãos de um trabalhador com martelo" loading="lazy">
+        <h3>Trabalho</h3>
+        <p>Verbas da rescisão, horas extras, desvio e acúmulo de função.</p>
+        <a data-zap="Olá! Vim pela página e preciso de orientação em direito do trabalho." href="https://wa.me/5511972900521">Falar sobre trabalho</a>
+      </article>
+      <article class="carta">
+        <img src="assets/assinatura.jpg" alt="Pessoa assinando um documento sobre mesa escura" loading="lazy">
+        <h3>Empresa e contratos</h3>
+        <p>Elaboração e revisão de contratos, sociedade e quotas.</p>
+        <a data-zap="Olá! Vim pela página e preciso de orientação para a minha empresa." href="https://wa.me/5511972900521">Falar sobre empresa</a>
+      </article>
+      <article class="carta">
+        <img src="assets/estante.jpg" alt="Estante de madeira com livros encadernados" loading="lazy">
+        <h3>Civil</h3>
+        <p>Cobranças, dívidas, indenizações e conflitos entre particulares.</p>
+        <a data-zap="Olá! Vim pela página e preciso de orientação em direito civil." href="https://wa.me/5511972900521">Falar sobre um caso civil</a>
+      </article>
+      <article class="carta">
+        <img src="assets/justica-dourada.jpg" alt="Estátua dourada da Justiça diante de livros antigos" loading="lazy">
+        <h3>Criminal</h3>
+        <p>Orientação e defesa, do inquérito ao processo.</p>
+        <a data-zap="Olá! Vim pela página e preciso de orientação na área criminal." href="https://wa.me/5511972900521">Falar sobre um caso criminal</a>
+      </article>
+    </div>
   </section>
 
   <div class="faixa" aria-hidden="true">
@@ -81,94 +130,24 @@
     </div>
   </div>
 
-  <section class="areas" id="areas">
-    <h2 data-palavras>Em que o escritório pode ajudar</h2>
-    <div class="cartas">
-      <article class="carta carta--ouro">
-        <h3>Imobiliário</h3>
-        <ul>
-          <li>Regularização e escritura</li>
-          <li>Usucapião</li>
-          <li>Compra, venda e aluguel</li>
-        </ul>
-        <a data-zap="Olá! Vim pela página e preciso de orientação sobre um imóvel." href="https://wa.me/5511972900521">Falar sobre imóvel</a>
-      </article>
-      <article class="carta carta--preta">
-        <h3>Família</h3>
-        <ul>
-          <li>Divórcio e união estável</li>
-          <li>Pensão e guarda</li>
-          <li>Inventário e partilha</li>
-        </ul>
-        <a data-zap="Olá! Vim pela página e preciso de orientação em direito de família." href="https://wa.me/5511972900521">Falar sobre família</a>
-      </article>
-      <article class="carta carta--foto">
-        <img src="assets/veneziana-centro-atibaia.jpg" width="900" height="1200" loading="lazy" alt="Janela de veneziana branca em fachada terracota no centro de Atibaia">
-      </article>
-      <article class="carta carta--clara">
-        <h3>Trabalho</h3>
-        <ul>
-          <li>Verbas da rescisão</li>
-          <li>Desvio e acúmulo de função</li>
-          <li>Horas extras</li>
-        </ul>
-        <a data-zap="Olá! Vim pela página e preciso de orientação em direito do trabalho." href="https://wa.me/5511972900521">Falar sobre trabalho</a>
-      </article>
-      <article class="carta carta--clara">
-        <h3>Civil</h3>
-        <ul>
-          <li>Cobranças e dívidas</li>
-          <li>Indenizações</li>
-          <li>Conflitos entre particulares</li>
-        </ul>
-        <a data-zap="Olá! Vim pela página e preciso de orientação em direito civil." href="https://wa.me/5511972900521">Falar sobre um caso civil</a>
-      </article>
-      <article class="carta carta--preta">
-        <h3>Empresa e contratos</h3>
-        <ul>
-          <li>Elaboração e revisão de contratos</li>
-          <li>Sociedade e quotas</li>
-          <li>Orientação para o dia a dia</li>
-        </ul>
-        <a data-zap="Olá! Vim pela página e preciso de orientação para a minha empresa." href="https://wa.me/5511972900521">Falar sobre empresa</a>
-      </article>
-    </div>
-    <p class="areas__mais">O escritório também atua na <strong>área criminal</strong>. Não achou o seu assunto? <a data-zap="Olá! Vim pela página e queria saber se o escritório atende o meu assunto." href="https://wa.me/5511972900521">Pergunte pelo WhatsApp</a>.</p>
-  </section>
-
   <section class="imovel" id="imovel">
     <div class="imovel__foto" data-profundidade>
-      <img src="assets/numero-azulejo-atibaia.jpg" width="1800" height="1350" loading="lazy" alt="Número de casa pintado em azulejo azul e branco numa parede de Atibaia">
+      <img src="assets/predio-noite.jpg" width="1100" height="1650" loading="lazy" alt="Fachada de um prédio residencial à noite, com a entrada iluminada">
     </div>
     <div class="imovel__texto">
       <h2 data-palavras>Regularize seu imóvel.</h2>
-      <p>Casa sem escritura, contrato de gaveta, terreno que ficou de herança e nunca foi passado para o nome de ninguém. Cada situação pede um caminho, e ele começa pelos papéis que você já tem.</p>
-      <h3>Se tiver, separe para a conversa</h3>
-      <ul class="papeis">
+      <p>Casa sem escritura, contrato de gaveta, terreno de herança que nunca foi passado para o nome de ninguém. Cada situação tem um caminho, e ele começa pelos papéis que você já guarda.</p>
+      <a class="botao" data-zap="Olá! Vim pela página e quero regularizar um imóvel." href="https://wa.me/5511972900521"><svg aria-hidden="true"><use href="#zap"/></svg>Quero regularizar</a>
+    </div>
+    <div class="imovel__papeis">
+      <h3>Para a primeira conversa, separe o que tiver</h3>
+      <ul>
         <li>Contrato de compra ou recibos</li>
         <li>Matrícula ou número no cartório</li>
         <li>Carnê do IPTU</li>
         <li>Contas antigas de água ou luz</li>
       </ul>
-      <a class="botao botao--preto" data-zap="Olá! Vim pela página e quero regularizar um imóvel." href="https://wa.me/5511972900521">
-        <svg aria-hidden="true"><use href="#zap"/></svg>Quero regularizar
-      </a>
     </div>
-  </section>
-
-  <section class="prazos" id="prazos">
-    <div class="prazos__cabeca">
-      <h2 data-palavras>A lei tem prazo. Vale conhecer os seus.</h2>
-      <p>Cinco números que mudam o rumo de um caso.</p>
-    </div>
-    <dl class="tabela">
-      <div><dt><b data-conta="2">2</b> meses</dt><dd>Para abrir o inventário, contados a partir do falecimento.<cite>Código de Processo Civil, art. 611</cite></dd></div>
-      <div><dt><b data-conta="2">2</b> anos</dt><dd>Para entrar com ação trabalhista depois que o contrato termina. A cobrança alcança os últimos cinco anos.<cite>Constituição Federal, art. 7º, XXIX</cite></dd></div>
-      <div><dt><b data-conta="3">3</b> parcelas</dt><dd>O pedido de prisão por pensão atrasada cobre até as três últimas vencidas antes da ação, mais as que vencerem durante o processo.<cite>Código de Processo Civil, art. 528, § 7º</cite></dd></div>
-      <div><dt><b data-conta="5">5</b> anos</dt><dd>É o prazo para cobrar na Justiça uma dívida de valor certo registrada em contrato ou documento.<cite>Código Civil, art. 206, § 5º, I</cite></dd></div>
-      <div><dt><b data-conta="250">250</b> m²</dt><dd>É a área máxima na usucapião urbana de quem mora no lugar há cinco anos, sem oposição e sem ter outro imóvel.<cite>Constituição Federal, art. 183</cite></dd></div>
-    </dl>
-    <p class="prazos__nota">Informação geral. Existem exceções e outros prazos, e só a análise do caso diz qual vale para você.</p>
   </section>
 
   <section class="aviso">
@@ -177,22 +156,22 @@
   </section>
 
   <section class="contato" id="contato">
-    <h2 data-palavras>Fale com o Dr. Bruno Araujo</h2>
-    <div class="contato__lado">
-      <p>Escreva em poucas linhas o que aconteceu e quando. O atendimento é com hora marcada.</p>
-      <a class="botao botao--ouro botao--maior" data-zap="Olá, Dr. Bruno! Vim pela página do escritório e gostaria de marcar um horário." href="https://wa.me/5511972900521">
-        <svg aria-hidden="true"><use href="#zap"/></svg>(11) 97290-0521
-      </a>
-      <p class="contato__onde">Atibaia, SP, e toda a região<br><a href="https://www.instagram.com/advocaciabrunoaraujo/" target="_blank" rel="noopener">@advocaciabrunoaraujo</a> no Instagram</p>
+    <div class="contato__foto" data-profundidade>
+      <img src="assets/biblioteca.jpg" width="1300" height="1950" loading="lazy" alt="">
+    </div>
+    <div class="contato__texto">
+      <h2 data-palavras>Converse com o Dr. Bruno Araujo.</h2>
+      <p>Escreva em poucas linhas o que aconteceu e quando. O atendimento é com hora marcada, em Atibaia e região.</p>
+      <a class="botao botao--maior" data-zap="Olá, Dr. Bruno! Vim pela página do escritório e gostaria de marcar um horário." href="https://wa.me/5511972900521"><svg aria-hidden="true"><use href="#zap"/></svg>(11) 97290-0521</a>
+      <p class="contato__onde">No Instagram, <a href="https://www.instagram.com/advocaciabrunoaraujo/" target="_blank" rel="noopener">@advocaciabrunoaraujo</a></p>
     </div>
   </section>
 </main>
 
 <footer class="rodape">
   <div class="rodape__linha">
-    <p><strong>Bruno Pinheiro de Araujo</strong>, advogado<br>OAB/SP nº a inserir</p>
-    <p>Página de caráter informativo. O conteúdo não substitui a consulta com um advogado.</p>
-    <p>Fotos de Atibaia: <a href="https://commons.wikimedia.org/wiki/User:Sintegrity" target="_blank" rel="noopener">Sintegrity</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 4.0</a>, redimensionadas e recortadas.</p>
+    <p>Bruno Pinheiro de Araujo, advogado<br>OAB/SP nº a inserir</p>
+    <p>Página de caráter informativo. O conteúdo não substitui a consulta com um advogado. Fotos ilustrativas: Pexels.</p>
   </div>
   <p class="rodape__maw">Prévia de página criada pela <a href="https://mawtech.com.br" target="_blank" rel="noopener">Maw Tech</a> (→ mawtech.com.br)</p>
 </footer>
@@ -203,6 +182,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="pagina.js"></script>
+<script src="pagina.js?v=2"></script>
 </body>
 </html>
