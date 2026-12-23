@@ -61,11 +61,12 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.utils.toArray('[data-conta]').forEach((el) => {
       const fim = Number(el.dataset.conta);
       const n = { v: 0 };
+      el.textContent = 0;
       desfazer.push(() => { el.textContent = fim; });
       gsap.to(n, {
-        v: fim, duration: fim > 10 ? 1.6 : 0.9, ease: 'power2.out',
+        v: fim, duration: fim > 10 ? 2 : 1.4, delay: 0.5, ease: 'power2.out',
         onUpdate: () => { el.textContent = Math.round(n.v); },
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        scrollTrigger: { trigger: el, start: 'bottom bottom', once: true },
       });
     });
 
@@ -97,3 +98,5 @@ if (window.gsap && window.ScrollTrigger) {
     return () => desfazer.forEach((f) => f());
   });
 }
+
+document.documentElement.classList.remove('espera');

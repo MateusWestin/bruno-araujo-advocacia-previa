@@ -34,6 +34,9 @@ h2 { font-size: clamp(2.2rem, 1.45rem + 2.9vw, 3.9rem); }
 .pular { position: absolute; left: -999px; top: 0; z-index: 30; padding: .8rem 1.2rem; background: var(--ouro); color: var(--preto); }
 .pular:focus { left: 0; }
 
+/* segura o que vai animar até o script assumir, para nada piscar */
+.espera :is(h1, .abre__foto, [data-conta]) { visibility: hidden; }
+
 .p { display: inline-block; overflow: clip; overflow-clip-margin: .06em; padding-bottom: .16em; margin-bottom: -.16em; vertical-align: top; }
 .p > span { display: inline-block; }
 
@@ -73,11 +76,12 @@ h2 { font-size: clamp(2.2rem, 1.45rem + 2.9vw, 3.9rem); }
 /* ---------- abertura ---------- */
 .abre {
   position: relative; display: grid; align-items: center; isolation: isolate; overflow: hidden;
-  min-height: max(42rem, min(100svh, 60rem)); padding: 7.5rem var(--margem) 11rem;
+  min-height: max(42rem, min(100svh, 72rem)); padding: 7.5rem var(--margem) 11rem;
   background: var(--preto); color: var(--marfim);
 }
-.abre__foto { position: absolute; inset: 0 0 0 auto; width: 62%; z-index: -1; }
-.abre__foto img { height: 100%; object-fit: cover; object-position: 50% 78%; }
+/* a largura acompanha a altura: a estátua cabe inteira em qualquer monitor */
+.abre__foto { position: absolute; inset: 0 0 0 auto; aspect-ratio: .9; max-width: 62%; z-index: -1; }
+.abre__foto img { height: 100%; object-fit: cover; object-position: 50% 90%; }
 .abre__foto::after {
   content: ""; position: absolute; inset: 0 0 0 -2px;
   background:
@@ -191,7 +195,7 @@ h1 em { color: var(--ouro-claro); }
 @media (max-width: 44rem) {
   .topo { padding-block: .7rem; }
   .abre { min-height: 0; align-items: end; padding: 21rem var(--margem) 6.5rem; }
-  .abre__foto { inset: 0 0 auto; width: 100%; height: 27rem; }
+  .abre__foto { inset: 0 0 auto; width: 100%; max-width: none; height: 27rem; aspect-ratio: auto; }
   .abre__foto img { object-position: 50% 82%; }
   .abre__foto::after { background: linear-gradient(0deg, var(--preto) 4%, rgb(12 11 10 / .55) 38%, transparent 68%); }
   .abre .botao, .imovel .botao, .contato .botao { width: 100%; }
